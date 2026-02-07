@@ -1,0 +1,483 @@
+:root {
+    /* Holographic Cyber-Punk Palette */
+    --primary: #00F5FF;
+    /* Electric Cyan */
+    --primary-glow: rgba(0, 245, 255, 0.6);
+    --secondary: #FF00FF;
+    /* Electric Magenta */
+    --secondary-glow: rgba(255, 0, 255, 0.5);
+    --accent: #B026FF;
+    /* Neon Purple */
+    --accent-glow: rgba(176, 38, 255, 0.5);
+
+    --bg: #0a0014;
+    /* Deep Purple Black */
+    --surface: rgba(20, 10, 40, 0.7);
+    --surface-glass: rgba(255, 255, 255, 0.05);
+    --text: #ffffff;
+    --text-dim: #a0a0ff;
+    --danger: #ff2e63;
+
+    --font-main: 'Space Grotesk', 'Inter', sans-serif;
+
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+
+    --radius-sm: 12px;
+    --radius-md: 20px;
+    --radius-full: 9999px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background: linear-gradient(135deg, #0a0014 0%, #1a0033 50%, #0d001a 100%);
+    color: var(--text);
+    font-family: var(--font-main);
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+    position: relative;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at 20% 50%, rgba(0, 245, 255, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(255, 0, 255, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 40% 20%, rgba(176, 38, 255, 0.1) 0%, transparent 40%);
+    animation: holographicShift 15s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes holographicShift {
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+
+    33% {
+        opacity: 0.8;
+        transform: scale(1.1) rotate(2deg);
+    }
+
+    66% {
+        opacity: 0.9;
+        transform: scale(1.05) rotate(-2deg);
+    }
+}
+
+#app {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    position: relative;
+    max-width: 600px;
+    margin: 0 auto;
+    background: rgba(10, 0, 20, 0.4);
+    backdrop-filter: blur(40px);
+    -webkit-backdrop-filter: blur(40px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow:
+        0 0 60px rgba(0, 245, 255, 0.2),
+        0 0 100px rgba(255, 0, 255, 0.1),
+        inset 0 0 40px rgba(255, 255, 255, 0.02);
+    z-index: 1;
+}
+
+/* Header */
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-md);
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), transparent);
+}
+
+.logo {
+    font-weight: 800;
+    font-size: 1.3rem;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 50%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    filter: drop-shadow(0 0 15px var(--primary-glow));
+    animation: logoGlow 3s ease-in-out infinite;
+}
+
+@keyframes logoGlow {
+
+    0%,
+    100% {
+        filter: drop-shadow(0 0 15px var(--primary-glow));
+    }
+
+    50% {
+        filter: drop-shadow(0 0 25px var(--secondary-glow));
+    }
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 0 20px var(--primary-glow), inset 0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+/* Feed */
+.feed-container {
+    flex: 1;
+    overflow-y: scroll;
+    scroll-snap-type: y mandatory;
+    height: 100%;
+    scrollbar-width: none;
+    /* Firefox */
+}
+
+.feed-container::-webkit-scrollbar {
+    display: none;
+    /* Chrome/Safari */
+}
+
+.loading-spinner {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-dim);
+}
+
+.frog-spinner {
+    font-size: 3rem;
+    animation: bounce 1s infinite;
+    margin-bottom: var(--spacing-md);
+}
+
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+/* Frog Button (FAB) */
+.frog-btn {
+    position: absolute;
+    bottom: var(--spacing-lg);
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 50%, var(--accent) 100%);
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    box-shadow:
+        0 0 40px var(--primary-glow),
+        0 0 60px var(--secondary-glow),
+        inset 0 0 20px rgba(255, 255, 255, 0.2);
+    z-index: 20;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: buttonPulse 2s ease-in-out infinite;
+}
+
+@keyframes buttonPulse {
+
+    0%,
+    100% {
+        box-shadow:
+            0 0 40px var(--primary-glow),
+            0 0 60px var(--secondary-glow),
+            inset 0 0 20px rgba(255, 255, 255, 0.2);
+    }
+
+    50% {
+        box-shadow:
+            0 0 60px var(--primary-glow),
+            0 0 80px var(--secondary-glow),
+            inset 0 0 30px rgba(255, 255, 255, 0.3);
+    }
+}
+
+.frog-btn:active {
+    transform: translateX(-50%) scale(0.85);
+    box-shadow:
+        0 0 60px var(--primary-glow),
+        0 0 100px var(--secondary-glow),
+        inset 0 0 40px rgba(255, 255, 255, 0.4);
+}
+
+.frog-face {
+    font-size: 2.5rem;
+}
+
+/* Recorder Overlay */
+.recorder-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.9);
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(10px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.recorder-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.recorder-content {
+    text-align: center;
+    width: 100%;
+}
+
+.timer {
+    font-size: 5rem;
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 30px var(--primary-glow)) drop-shadow(0 0 50px var(--secondary-glow));
+    margin-bottom: var(--spacing-xl);
+    animation: timerPulse 1s ease-in-out infinite;
+}
+
+@keyframes timerPulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+.status-text {
+    margin-top: var(--spacing-xl);
+    font-size: 1.2rem;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Utility */
+.hidden {
+    display: none !important;
+}
+
+/* Post Item */
+.post-item {
+    padding: var(--spacing-md);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    position: relative;
+    min-height: 100%;
+    /* Full screen per post for TikTok feel */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    scroll-snap-align: start;
+}
+
+.post-header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+}
+
+.post-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--secondary) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 0 15px var(--accent-glow);
+}
+
+.post-user-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.username {
+    font-weight: 700;
+    color: var(--text);
+}
+
+.handle {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+}
+
+/* Karaoke Text */
+.karaoke-container {
+    font-size: 1.5rem;
+    font-weight: 800;
+    line-height: 1.4;
+    margin: var(--spacing-md) 0;
+    height: 200px;
+    /* Fixed height for text area */
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+}
+
+.karaoke-text {
+    color: rgba(255, 255, 255, 0.2);
+    transition: color 0.2s;
+}
+
+.karaoke-word {
+    display: inline-block;
+    margin: 0 4px;
+    transition: all 0.2s;
+}
+
+.karaoke-word.active {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    transform: scale(1.15);
+    filter: drop-shadow(0 0 15px var(--primary-glow));
+}
+
+/* Audio Player Controls */
+.audio-controls {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    margin-top: auto;
+    background: rgba(255, 255, 255, 0.05);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-md);
+}
+
+.play-btn {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    color: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 0 20px var(--primary-glow);
+    transition: all 0.2s ease;
+}
+
+.play-btn:hover {
+    box-shadow: 0 0 30px var(--primary-glow);
+    transform: scale(1.05);
+}
+
+.progress-bar {
+    flex: 1;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+    position: relative;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 50%, var(--accent) 100%);
+    width: 0%;
+    transition: width 0.1s linear;
+    box-shadow: 0 0 10px var(--primary-glow);
+}
+
+/* Actions */
+.post-actions {
+    position: absolute;
+    right: var(--spacing-md);
+    bottom: 100px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+    align-items: center;
+}
+
+.action-btn {
+    background: none;
+    border: none;
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
+.action-btn i {
+    width: 32px;
+    height: 32px;
+    transition: transform 0.2s;
+}
+
+.action-btn:active i {
+    transform: scale(0.8);
+}
+
+.action-btn.liked i {
+    color: var(--danger);
+    fill: var(--danger);
+}
